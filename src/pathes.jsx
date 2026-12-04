@@ -1,0 +1,27 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Profile from './pages/Profile';
+import Login from './pages/Login';
+import ResetPassword from './pages/ResetPassword';
+import ContactMessages from './pages/ContactMessages';
+
+
+
+
+
+
+const Routess = () => {
+  return (
+
+    <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/profile" element={<Profile />} />
+       <Route path="/resetpassword" element={<ResetPassword/>} />
+       <Route path="/contactmessages" element={<ContactMessages/>} />
+        </Routes>
+    </BrowserRouter>
+  );
+};
+
+export default Routess;
