@@ -2,21 +2,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Search, LayoutGrid, Mail, Layers, LogOut } from "lucide-react";
 import { useAdminProfile } from "./useAdminProfile";
-import VintageButton from "../common/VintageButton";
+import VintageButtonFill from "../common/VintageButtonFill";
 import clipImg from "../../assets/imgs/clip.png";
 import dividerImg from "../../assets/imgs/divider.png";
 import sunImg from "../../assets/imgs/sun.png";
 import "./DashboardLayout.css";
 
 const ROUTES = {
-  profile: "/dashboard/profile",
+  profile: "/profile",
   login: "/login",
 };
 
 const NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard Overview", icon: LayoutGrid, end: true },
-  { to: "/dashboard/messages", label: "Contact Messages", icon: Mail, badgeKey: "messages" },
-  { to: "/dashboard/content", label: "Site Content Manager", icon: Layers },
+  { id: "overview", to: "/dashboard", label: "Dashboard Overview", icon: LayoutGrid, end: true },
+  { id: "messages", to: "/messages", label: "Contact Messages", icon: Mail, badgeKey: "messages" },
+  { id: "content", to: "/content", label: "Site Content Manager", icon: Layers },
 ];
 
 const DEFAULT_USER = {
@@ -28,7 +28,7 @@ const DEFAULT_USER = {
 
 let introDone = false;
 
-function DashboardLayout({ children, badges = {} }) {
+function DashboardLayout({ children, badges = {}, current }) {
   const profile = useAdminProfile();
   const user = profile
     ? {
@@ -170,11 +170,6 @@ function DashboardLayout({ children, badges = {} }) {
             className="dash-veil-half is-bottom"
             onAnimationEnd={(e) => e.target === e.currentTarget && setVeil(false)}
           />
-          <div className="dash-veil-mark">
-            <span>{user.name}</span>
-            <img src={dividerImg} alt="" />
-            <small>/ Curatorial Studio</small>
-          </div>
         </div>
       )}
 
@@ -189,27 +184,33 @@ function DashboardLayout({ children, badges = {} }) {
         <span className="dash-section-label">Workspace</span>
 
         <nav className="dash-nav">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end, badgeKey }) => (
+          {NAV_ITEMS.map(({ id, to, label, icon: Icon, end, badgeKey }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
-              className={({ isActive }) => `dash-link${isActive ? " is-active" : ""}`}
+              className={({ isActive }) =>
+                `dash-link vintage-btn-fill${(current ? current === id : isActive) ? " is-active" : ""}`
+              }
             >
               <span className="dash-link__wave is-dark" aria-hidden="true" />
               <span className="dash-link__wave is-cream" aria-hidden="true" />
-              <Icon size="1.1em" strokeWidth={1.8} />
-              <span className="dash-link-text">{label}</span>
-              {badgeKey && badges[badgeKey] > 0 && <span className="dash-badge">{badges[badgeKey]}</span>}
+              <span className="vintage-btn-fill__rise vintage-btn-fill__rise--dark" aria-hidden="true" />
+              <span className="vintage-btn-fill__rise vintage-btn-fill__rise--cream" aria-hidden="true" />
+              <span className="vintage-btn-fill__label">
+                <Icon size="1.1em" strokeWidth={1.8} />
+                <span className="dash-link-text">{label}</span>
+                {badgeKey && badges[badgeKey] > 0 && <span className="dash-badge">{badges[badgeKey]}</span>}
+              </span>
             </NavLink>
           ))}
         </nav>
 
         <div className="dash-logout-wrap">
-          <VintageButton onClick={() => navigate(ROUTES.login)}>
+          <VintageButtonFill onClick={() => navigate(ROUTES.login)}>
             <LogOut size="1.1em" strokeWidth={1.8} />
             <span className="dash-logout-text">Logout</span>
-          </VintageButton>
+          </VintageButtonFill>
         </div>
       </aside>
 

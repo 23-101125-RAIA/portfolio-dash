@@ -15,6 +15,8 @@ import DashboardLayout from "../compoents/layout/DashboardLayout";
 import VintageButton from "../compoents/common/VintageButton";
 import VintageButtonSecondary from "../compoents/common/VintageButtonSecondary";
 import { supabase } from "../supabaseClient";
+import { logActivity } from "../lib/logActivity"
+import { emitMessagesChanged } from "../compoents/layout/useUnreadCount";
 import "./ContactMessages.css";
 import "../genarel.css";
 
@@ -72,6 +74,20 @@ function fmtDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "";
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const record = (action, title, detail) => {
+  logActivity({ action, entity: "message", title, detail });
+  emitMessagesChanged();
+};
+
+function ButtonLabel({ icon: Icon, children }) {
+  return (
+    <span className="msg-btn-label">
+      <Icon size="1.1em" />
+      <span>{children}</span>
+    </span>
+  );
 }
 
 function ContactMessages() {
@@ -201,6 +217,7 @@ function ContactMessages() {
       return;
     }
     setMessages((list) => list.map((x) => (x.message_id === msg.message_id ? data : x)));
+    record("update", msg.subject, `${title} · ${msg.sender_name}`);
     notify("success", title, text);
   };
 
@@ -277,6 +294,7 @@ function ContactMessages() {
         const { data, error } = await supabase.from("contact_messages").insert(payload).select().single();
         if (error) throw error;
         setMessages((list) => [data, ...list]);
+        record("create", payload.subject, `New entry from ${payload.sender_name}`);
         setFilter("all");
         setSelectedId(data.message_id);
         notify("success", "Entry added", "The new message is in the archive.");
@@ -289,6 +307,7 @@ function ContactMessages() {
           .single();
         if (error) throw error;
         setMessages((list) => list.map((x) => (x.message_id === modal.id ? data : x)));
+        record("update", payload.subject, `Edited the message from ${payload.sender_name}`);
         notify("success", "Saved successfully", "Your latest changes are in the archive.");
       }
       setModal(null);
@@ -309,6 +328,7 @@ function ContactMessages() {
       return;
     }
     setMessages((list) => list.filter((x) => x.message_id !== confirm.message_id));
+    record("delete", confirm.subject, `Message from ${confirm.sender_name} removed`);
     setConfirm(null);
     notify("success", "Message deleted", "It has been removed from the archive.");
   };
@@ -326,8 +346,7 @@ function ContactMessages() {
           </div>
           <div className="msg-vb">
             <VintageButton onClick={openCreate}>
-              <Plus size="1em" strokeWidth={2.5} />
-              New Entry
+              <ButtonLabel icon={Plus}>New Entry</ButtonLabel>
             </VintageButton>
           </div>
         </header>
@@ -456,26 +475,26 @@ function ContactMessages() {
                 <div className="msg-actions">
                   <div className={`msg-vb${busyNow ? " is-busy" : ""}`}>
                     <VintageButton onClick={() => toggleRead(selected)}>
-                      {statusKey(selected) === "unread" ? <Check size="1.1em" /> : <Mail size="1.1em" />}
-                      {statusKey(selected) === "unread" ? "Mark as Read" : "Mark as Unread"}
+                      <ButtonLabel icon={statusKey(selected) === "unread" ? Check : Mail}>
+                        {statusKey(selected) === "unread" ? "Mark as Read" : "Mark as Unread"}
+                      </ButtonLabel>
                     </VintageButton>
                   </div>
                   <div className="msg-vb">
                     <VintageButtonSecondary onClick={() => openEdit(selected)}>
-                      <Pencil size="1.1em" />
-                      Edit
+                      <ButtonLabel icon={Pencil}>Edit</ButtonLabel>
                     </VintageButtonSecondary>
                   </div>
                   <div className={`msg-vb${busyNow ? " is-busy" : ""}`}>
                     <VintageButtonSecondary onClick={() => toggleArchive(selected)}>
-                      {statusKey(selected) === "archived" ? <ArchiveRestore size="1.1em" /> : <Archive size="1.1em" />}
-                      {statusKey(selected) === "archived" ? "Restore" : "Archive"}
+                      <ButtonLabel icon={statusKey(selected) === "archived" ? ArchiveRestore : Archive}>
+                        {statusKey(selected) === "archived" ? "Restore" : "Archive"}
+                      </ButtonLabel>
                     </VintageButtonSecondary>
                   </div>
                   <div className="msg-vb">
                     <VintageButtonSecondary onClick={() => setConfirm(selected)}>
-                      <Trash2 size="1.1em" />
-                      Delete Message
+                      <ButtonLabel icon={Trash2}>Delete Message</ButtonLabel>
                     </VintageButtonSecondary>
                   </div>
                 </div>
@@ -594,8 +613,7 @@ function ContactMessages() {
                 </div>
                 <div className={`msg-vb${deleting ? " is-busy" : ""}`}>
                   <VintageButton onClick={removeEntry}>
-                    <Trash2 size="1.1em" />
-                    {deleting ? "Deleting..." : "Delete Message"}
+                    <ButtonLabel icon={Trash2}>{deleting ? "Deleting..." : "Delete Message"}</ButtonLabel>
                   </VintageButton>
                 </div>
               </div>

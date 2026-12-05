@@ -4,6 +4,7 @@ import Profile from './pages/Profile';
 import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
 import ContactMessages from './pages/ContactMessages';
+import Dashboard from './pages/Dashboard';
 
 
 
@@ -15,10 +16,11 @@ const Routess = () => {
 
     <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard/>} />
           <Route path="/profile" element={<Profile />} />
        <Route path="/resetpassword" element={<ResetPassword/>} />
-       <Route path="/contactmessages" element={<ContactMessages/>} />
+       <Route path="/messages" element={<ContactMessages/>} />
         </Routes>
     </BrowserRouter>
   );

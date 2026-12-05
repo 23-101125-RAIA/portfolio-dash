@@ -35,6 +35,10 @@ export function setAdminProfile(patch) {
   emit({ ...cache, ...patch });
 }
 
+export function clearAdminProfile() {
+  emit(null);
+}
+
 export function useAdminProfile() {
   const [profile, setProfile] = useState(cache);
   useEffect(() => {

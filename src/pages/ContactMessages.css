@@ -77,9 +77,23 @@
   white-space: nowrap;
 }
 
-.msg-vb svg {
-  margin-right: 0.5em;
+.msg-vb .msg-btn-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  line-height: 1;
+}
+
+.msg-vb .msg-btn-label svg {
+  display: block;
   flex-shrink: 0;
+  margin: 0;
+}
+
+.msg-vb .msg-btn-label span {
+  display: block;
+  line-height: 1.3;
 }
 
 .msg-select-wrap {
