@@ -370,28 +370,133 @@
   }
 }
 
-@media (max-width: 720px) {
-  .login-stage {
-    width: 100%;
-    aspect-ratio: auto;
-    container-type: normal;
+@media (min-width: 320px) and (max-width: 1365px) {
+  .login {
+    min-height: var(--rh);
+    padding: calc(var(--rh) * 0.015) calc(var(--rw) * 0.02);
+    font-size: max(10px, calc(var(--rw) * 0.0102));
   }
 
-  .login-frame,
-  .login-shine {
-    display: none;
+  .login-stage {
+    width: min(70em, calc(var(--rw) * 0.94), calc((var(--rh) - 3em) * 1.296));
   }
 
   .login-panel {
-    position: relative;
-    inset: auto;
-    padding: 2.2em 1.4em;
-    border: 3px solid #c98a2b;
-    border-radius: 1em;
-    font-size: 14px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-size: max(10px, 1.43cqw);
+  }
+
+  .login-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .login-eyebrow {
+    font-size: max(10px, 0.62em);
+  }
+
+  .login-label,
+  .login-row {
+    font-size: max(10px, 0.8em);
+  }
+
+  .login-msg {
+    font-size: max(10px, 0.85em);
+  }
+
+  .login-foot {
+    font-size: max(10px, 0.66em);
+  }
+}
+
+@media (min-width: 320px) and (max-width: 1024px) {
+  #root:has(.login) {
+    overflow: hidden;
+  }
+
+  .login {
+    height: var(--rh);
+    min-height: 0;
+  }
+}
+
+@container (max-width: 640px) {
+  .login-panel {
+    padding: 0 2em;
+  }
+
+  .login-form {
+    gap: 0.5em;
   }
 
   .login-title {
-    font-size: 1.9em;
+    margin-top: 0.1em;
+    font-size: 1.8em;
+  }
+
+  .login-divider {
+    width: 14em;
+    margin-top: 0.1em;
+  }
+
+  .login-field {
+    gap: 0.3em;
+  }
+
+  .login-input-wrap {
+    min-height: 2.6em;
+  }
+
+  .login-input-wrap input {
+    height: 2.4em;
+  }
+
+  .login-eye {
+    width: 2.1em;
+    height: 2.1em;
+  }
+
+  .login-msg {
+    min-height: 1.2em;
+  }
+
+  .login-foot {
+    margin-top: 0.1em;
+    padding-top: 0.7em;
+  }
+}
+
+@container (max-width: 460px) {
+  .login-panel {
+    padding: 0 1.4em;
+  }
+
+  .login-form {
+    gap: 0.35em;
+  }
+
+  .login-title {
+    font-size: 1.5em;
+  }
+
+  .login-input-wrap {
+    min-height: 2.2em;
+  }
+
+  .login-input-wrap input {
+    height: 2em;
+  }
+
+  .login-eye {
+    width: 1.8em;
+    height: 1.8em;
+  }
+
+  .login-btn > * {
+    padding: 0.45em 1em !important;
+  }
+
+  .login-foot {
+    padding-top: 0.5em;
   }
 }

@@ -590,13 +590,13 @@
 
 .dash-veil-half.is-top {
   top: 0;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--green-soft);
   animation: veil-top 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.9s both;
 }
 
 .dash-veil-half.is-bottom {
   bottom: 0;
-  border-top: 1px solid var(--gold);
+  border-top: 1px solid var(--green-soft);
   animation: veil-bottom 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.9s both;
 }
 

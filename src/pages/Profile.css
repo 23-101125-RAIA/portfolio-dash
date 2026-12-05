@@ -382,19 +382,57 @@
   }
 }
 
-@media (max-width: 1000px) {
-  .prof-row {
-    grid-template-columns: 1fr;
+@media (min-width: 320px) and (max-width: 1365px) {
+  .prof-eyebrow,
+  .prof-status {
+    font-size: max(10px, 0.72em);
+  }
+
+  .prof-btn {
+    font-size: max(10px, 0.95em);
+  }
+
+  .prof-portrait small,
+  .prof-chip,
+  .prof-session-body small,
+  .prof-toast small {
+    font-size: max(10px, 0.75em);
+  }
+
+  .prof-label {
+    font-size: max(10px, 0.8em);
+  }
+
+  .prof-toast strong {
+    font-size: max(10px, 0.95em);
   }
 }
 
-@media (max-width: 760px) {
+@container dash (max-width: 820px) {
+  .prof-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container dash (max-width: 600px) {
   .prof-head {
     flex-direction: column;
     align-items: flex-start;
   }
 
+  .prof-card {
+    padding: 1.2em 1.1em 1.3em;
+  }
+
   .prof-identity {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5em;
+  }
+
+  .prof-toast {
+    right: 1em;
+    bottom: 1em;
+    left: 1em;
+    max-width: none;
   }
 }
