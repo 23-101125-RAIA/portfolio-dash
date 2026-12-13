@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Search, LayoutGrid, Mail, Layers, LogOut } from "lucide-react";
-import { useAdminProfile } from "./useAdminProfile";
+import { useAdminProfile, clearAdminProfile } from "./useAdminProfile";
+import { supabase } from "../../supabaseClient";
 import VintageButtonFill from "../common/VintageButtonFill";
 import clipImg from "../../assets/imgs/clip.png";
 import dividerImg from "../../assets/imgs/divider.png";
@@ -38,6 +39,14 @@ function DashboardLayout({ children, badges = {}, current }) {
         avatar: profile.avatar_url || DEFAULT_USER.avatar,
       }
     : DEFAULT_USER;
+
+  const initials = (user.name || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -148,6 +157,12 @@ function DashboardLayout({ children, badges = {}, current }) {
     };
   }, []);
 
+  const logout = async () => {
+    await supabase.auth.signOut();
+    clearAdminProfile();
+    navigate(ROUTES.login, { replace: true });
+  };
+
   const onSearchKey = (e) => {
     if (e.key === "Escape") {
       setQuery("");
@@ -175,7 +190,10 @@ function DashboardLayout({ children, badges = {}, current }) {
 
       <aside className="dash-side">
         <div className="dash-brand">
-          <h1 className="dash-brand-name">{user.name}</h1>
+          <h1 className="dash-brand-name">
+            <span className="dash-brand-full">{user.name}</span>
+            <span className="dash-brand-short">{initials}</span>
+          </h1>
           <span className="dash-brand-sub">/ Curatorial Studio</span>
         </div>
 
@@ -189,6 +207,8 @@ function DashboardLayout({ children, badges = {}, current }) {
               key={to}
               to={to}
               end={end}
+              aria-label={label}
+              title={label}
               className={({ isActive }) =>
                 `dash-link vintage-btn-fill${(current ? current === id : isActive) ? " is-active" : ""}`
               }
@@ -207,7 +227,7 @@ function DashboardLayout({ children, badges = {}, current }) {
         </nav>
 
         <div className="dash-logout-wrap">
-          <VintageButtonFill onClick={() => navigate(ROUTES.login)}>
+          <VintageButtonFill onClick={logout}>
             <LogOut size="1.1em" strokeWidth={1.8} />
             <span className="dash-logout-text">Logout</span>
           </VintageButtonFill>

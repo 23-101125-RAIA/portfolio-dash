@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Check, Eye, EyeOff } from "lucide-react";
 import VintageButton from "../compoents/common/VintageButton";
 import { supabase } from "../supabaseClient";
-import frameImg from "../assets/imgs/frame.png";
+import frameImg from "../assets/imgs/frame.webp";
 import dividerImg from "../assets/imgs/divider.png";
 import "./Login.css";
 
@@ -37,7 +37,12 @@ function Login() {
 
   const signIn = async () => {
     if (busy) return;
+    setMsg(null);
     const mail = email.trim();
+    if (!mail && !password) {
+      setMsg({ type: "error", text: "Enter your email and password." });
+      return;
+    }
     if (!EMAIL_RE.test(mail)) {
       setMsg({ type: "error", text: "Enter a valid curator email." });
       return;
@@ -47,13 +52,16 @@ function Login() {
       return;
     }
     setBusy(true);
-    setMsg(null);
     try {
       const { error } = await supabase.auth.signInWithPassword({ email: mail, password });
       if (error) {
         setMsg({
           type: "error",
-          text: /invalid/i.test(error.message) ? "The email or password is incorrect." : error.message,
+          text: /invalid login credentials/i.test(error.message)
+            ? "Invalid email or password."
+            : /fetch|network/i.test(error.message)
+              ? "Could not reach the archive. Try again."
+              : error.message,
         });
         setBusy(false);
         return;
