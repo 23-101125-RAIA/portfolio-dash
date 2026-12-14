@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import VintageButton from "../compoents/common/VintageButton";
 import { supabase } from "../supabaseClient";
-import frameImg from "../assets/imgs/frame.png";
+import frameImg from "../assets/imgs/frame.webp";
 import dividerImg from "../assets/imgs/divider.png";
 import "./Login.css";
 
